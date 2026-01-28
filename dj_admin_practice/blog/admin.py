@@ -1,13 +1,25 @@
 from django.contrib import admin
-from . import models
+# from blog.models import Post, Category
+import django.apps
+
+# admin.site.register(Post)
+# admin.site.register(Category)
 
 
-# Register your models here.
-class BlogAdminArea(admin.AdminSite):
-    site_header = "Blog Admin Area"
+# @admin.register(Post)
+# class PostAdmin(admin.ModelAdmin):
+#     fields = ["title", "author"]  # for showing specific fields
 
 
-blog_site = BlogAdminArea(name="BlogAdmin")
+# admin.site.register(Post, PostAdmin)
 
-admin.site.register(models.Post)
-blog_site.register(models.Post)
+models = django.apps.apps.get_models()
+print(models)
+
+for model in models:    # Register all model using loop
+    try:
+        admin.site.register(model)
+    except admin.sites.AlreadyRegistered:
+        pass
+    
+admin.site.unregister(django.contrib.sessions.models.Session) # unregiter session model
