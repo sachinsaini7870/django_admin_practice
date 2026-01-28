@@ -20,7 +20,7 @@ class Post(models.Model):
         ("published", "Published"),
     )
     category = models.ForeignKey(Category, on_delete=models.PROTECT, default=1)
-    title = models.CharField(max_length=250)
+    title = models.CharField(max_length=250, help_text='This is the title')
     excerpt = models.TextField(null=True)
     slug = models.SlugField(max_length=250, unique_for_date="publish")
     published = models.DateTimeField(default=timezone.now)
