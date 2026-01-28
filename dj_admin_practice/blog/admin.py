@@ -1,37 +1,20 @@
 from django.contrib import admin
-from blog.models import Post, Category
+from blog.models import Post
+from django import forms
 
 
-# admin.site.register(Post)
-# admin.site.register(Category)
+class PostForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super(PostForm, self).__init__(*args, **kwargs)
+        self.fields["title"].help_text = "New Help Text"
 
-TEXT = 'Some text that we can include'
-
-@admin.register(Post)
-class PostAdmin(admin.ModelAdmin):
-    # fields = ["title", ("author", "slug")]  # for showing specific fields
-    fieldsets = [
-        (
-            "Section 1",
-            {
-                "fields": (
-                    "title",
-                    "author",
-                ),
-                'description': '%s' % TEXT,
-            },
-        ),
-        (
-            "Section 2",
-            {
-                "fields": (
-                    'slug',
-                ),
-                'classes': ('wide',),
-
-            },
-        ),
-    ]
+    class Meta:
+        model = Post
+        exclude = ("slug",)
 
 
-# admin.site.register(Post, PostAdmin)
+class PostFormAdmin(admin.ModelAdmin):
+    form = PostForm
+
+
+admin.site.register(Post, PostFormAdmin)
