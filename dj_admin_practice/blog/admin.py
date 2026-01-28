@@ -1,20 +1,12 @@
 from django.contrib import admin
-from blog.models import Post
-from django import forms
+from . import models
 
 
-class PostForm(forms.ModelForm):
-    def __init__(self, *args, **kwargs):
-        super(PostForm, self).__init__(*args, **kwargs)
-        self.fields["title"].help_text = "New Help Text"
-
-    class Meta:
-        model = Post
-        exclude = ("slug",)
+class BlogAdminArea(admin.AdminSite):
+    site_header = "Blog Admin Area"
+    login_template = 'blog/admin/login.html'
 
 
-class PostFormAdmin(admin.ModelAdmin):
-    form = PostForm
+blog_site = BlogAdminArea(name="BlogAdmin")
 
-
-admin.site.register(Post, PostFormAdmin)
+blog_site.register(models.Post)
