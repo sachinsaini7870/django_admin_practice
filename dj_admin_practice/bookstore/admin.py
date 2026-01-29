@@ -1,8 +1,10 @@
 from django.contrib import admin
-
-# Register your models here.
-class BookstoreAdminArea(admin.AdminSite):
-    site_header = "Bookstore Admin Area"
+from .models import Profile
 
 
-bookstore_site = BookstoreAdminArea(name="BookstoreAdmin")
+class Filter(admin.ModelAdmin):
+    list_display = ("id", "email", "created_at", "role", "is_active")
+    list_filter = ("is_active", "role", "created_at")
+
+
+admin.site.register(Profile, Filter)
