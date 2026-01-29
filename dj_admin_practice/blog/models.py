@@ -15,20 +15,8 @@ class Category(models.Model):
 
 
 class Post(models.Model):
-    options = (
-        ("draft", "Draft"),
-        ("published", "Published"),
-    )
-    category = models.ForeignKey(Category, on_delete=models.PROTECT, default=1)
-    title = models.CharField(max_length=250, help_text='This is the title')
-    excerpt = models.TextField(null=True)
-    slug = models.SlugField(max_length=250, unique_for_date="publish")
-    published = models.DateTimeField(default=timezone.now)
-    author = models.ForeignKey(
-        User, on_delete=models.CASCADE, related_name="blog_posts"
-    )
-    content = models.TextField()
-    status = models.CharField(max_length=10, choices=options, default="draft")
+    title = models.CharField(max_length=250, help_text="This is the title")
+    content = models.TextField(default=None, blank=True)
 
     class Meta:
         verbose_name = "Post"
