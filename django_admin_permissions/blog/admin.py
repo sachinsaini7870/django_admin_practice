@@ -8,15 +8,31 @@ class BlogAdminArea(admin.AdminSite):
 
 
 class TestAdminPermissions(admin.ModelAdmin):
+    '''
+    Docstring for TestAdminPermissions
+    
+    If user from 'editors' group has only view permisions
+    except all user have all permissions.
+    '''
 
     def has_delete_permission(self, request, obj=...):
-        return obj is ... or obj.pk != 2
+
+        if request.user.groups.filter(name="editors").exists():
+            return False
+
+        return obj
 
     def has_add_permission(self, request):
-        return False
+        if request.user.groups.filter(name="editors").exists():
+            return False
+
+        return True
 
     def has_change_permission(self, request, obj=...):
-        return False
+        if request.user.groups.filter(name="editors").exists():
+            return False
+
+        return obj
 
     def has_view_permission(self, request, obj=...):
         return True
@@ -25,3 +41,4 @@ class TestAdminPermissions(admin.ModelAdmin):
 blog_site = BlogAdminArea(name="BlogAdmin")
 
 blog_site.register(models.Post, TestAdminPermissions)
+admin.site.register(models.Post, TestAdminPermissions)
