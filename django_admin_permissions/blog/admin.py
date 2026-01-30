@@ -10,7 +10,7 @@ class BlogAdminArea(admin.AdminSite):
 class TestAdminPermissions(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=...):
-        return False
+        return obj is ... or obj.pk != 2
 
     def has_add_permission(self, request):
         return False
