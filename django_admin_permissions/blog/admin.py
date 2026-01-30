@@ -1,5 +1,6 @@
 from django.contrib import admin
 from . import models
+from django.contrib import messages
 
 
 class BlogAdminArea(admin.AdminSite):
@@ -8,17 +9,19 @@ class BlogAdminArea(admin.AdminSite):
 
 
 class TestAdminPermissions(admin.ModelAdmin):
-    '''
+    """
     Docstring for TestAdminPermissions
-    
+
     If user from 'editors' group has only view permisions
     except all user have all permissions.
-    '''
+    """
 
     def has_delete_permission(self, request, obj=...):
-
-        if request.user.groups.filter(name="editors").exists():
-            return False
+        # Show message when delete post request action.
+        if obj != ... and request.POST.get("action") == "delete_selected":
+            messages.add_message(
+                request, messages.ERROR, ("I really hope you are sure about this!")
+            )
 
         return obj
 
